@@ -184,7 +184,7 @@ void spi_device_class_register(void)
     spi_device_ce->create_object = spidev_obj_create;
 
     memcpy(&spi_device_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-    spi_device_handlers.offset = XtOffsetOf(spi_device_object, std);
+    spi_device_handlers.offset = offsetof(spi_device_object, std);
     spi_device_handlers.free_obj = spidev_obj_free;
     spi_device_handlers.clone_obj = NULL;   /* a copy would not own the device: clone throws */
 }

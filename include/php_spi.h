@@ -58,12 +58,12 @@ static inline bool spi_check_device_args(uint32_t cs_arg, zend_long cs, uint32_t
 
 static inline spi_bus_object *spi_bus_object_from(zend_object *o)
 {
-    return (spi_bus_object *)((char *)o - XtOffsetOf(spi_bus_object, std));
+    return (spi_bus_object *)((char *)o - offsetof(spi_bus_object, std));
 }
 
 static inline spi_device_object *spi_device_object_from(zend_object *o)
 {
-    return (spi_device_object *)((char *)o - XtOffsetOf(spi_device_object, std));
+    return (spi_device_object *)((char *)o - offsetof(spi_device_object, std));
 }
 
 void spi_bus_class_register(void);

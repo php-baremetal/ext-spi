@@ -125,7 +125,7 @@ void spi_bus_class_register(void)
     spi_bus_ce->create_object = spibus_obj_create;
 
     memcpy(&spi_bus_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-    spi_bus_handlers.offset = XtOffsetOf(spi_bus_object, std);
+    spi_bus_handlers.offset = offsetof(spi_bus_object, std);
     spi_bus_handlers.free_obj = spibus_obj_free;
     spi_bus_handlers.clone_obj = NULL;   /* a copy would not own the bus: clone throws */
 }

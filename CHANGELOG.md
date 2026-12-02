@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Fixed: builds with PHP 8.6, which removed `XtOffsetOf()`: the sources use C's `offsetof()` instead ("implicit declaration of function 'XtOffsetOf'" on PHP 8.6).
+
 ## 1.1.0
 
 - Added: ide/ext-spi.stub, the PHP declarations of the package for IDEs (conductor copies it into vendor/php-baremetal/ide-stubs/).
